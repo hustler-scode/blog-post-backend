@@ -1,0 +1,218 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Social Media API",
+      "version": "1.0.0",
+      "description": "API documentation for a simple social media backend"
+    },
+    "servers": [
+      { "url": "http://localhost:3000/api" }
+    ],
+    "paths": {
+      "/users": {
+        "get": {
+          "summary": "Get all users",
+          "responses": { "200": { "description": "List of users" } }
+        },
+        "post": {
+          "summary": "Create a new user",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": { "type": "string" },
+                    "email": { "type": "string" },
+                    "password": { "type": "string" }
+                  },
+                  "required": ["username", "email", "password"]
+                }
+              }
+            }
+          },
+          "responses": { "201": { "description": "User created" } }
+        }
+      },
+      "/users/{id}": {
+        "get": {
+          "summary": "Get a user by ID",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": {
+            "200": { "description": "User found" },
+            "404": { "description": "User not found" }
+          }
+        },
+        "put": {
+          "summary": "Update a user",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": { "type": "string" },
+                    "email": { "type": "string" },
+                    "password": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "responses": { "200": { "description": "User updated" } }
+        },
+        "delete": {
+          "summary": "Delete a user",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": {
+            "200": { "description": "User deleted" },
+            "404": { "description": "User not found" }
+          }
+        }
+      },
+      "/posts": {
+        "get": {
+          "summary": "Get all posts",
+          "responses": { "200": { "description": "List of posts" } }
+        },
+        "post": {
+          "summary": "Create a post",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": { "type": "integer" },
+                    "content": { "type": "string" },
+                    "image_url": { "type": "string" }
+                  },
+                  "required": ["user_id", "content"]
+                }
+              }
+            }
+          },
+          "responses": { "201": { "description": "Post created" } }
+        }
+      },
+      "/posts/{id}": {
+        "get": {
+          "summary": "Get a post by ID",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": {
+            "200": { "description": "Post found" },
+            "404": { "description": "Post not found" }
+          }
+        },
+        "put": {
+          "summary": "Update a post",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": { "type": "string" },
+                    "image_url": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "responses": { "200": { "description": "Post updated" } }
+        },
+        "delete": {
+          "summary": "Delete a post",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": {
+            "200": { "description": "Post deleted" },
+            "400": { "description": "Cannot delete post with comments" }
+          }
+        }
+      },
+      "/comments": {
+        "get": {
+          "summary": "Get all comments",
+          "responses": { "200": { "description": "List of comments" } }
+        },
+        "post": {
+          "summary": "Create a comment",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "post_id": { "type": "integer" },
+                    "user_id": { "type": "integer" },
+                    "comment": { "type": "string" }
+                  },
+                  "required": ["post_id", "user_id", "comment"]
+                }
+              }
+            }
+          },
+          "responses": { "201": { "description": "Comment added" } }
+        }
+      },
+      "/comments/{id}": {
+        "get": {
+          "summary": "Get comment by ID",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": {
+            "200": { "description": "Comment found" },
+            "404": { "description": "Comment not found" }
+          }
+        },
+        "put": {
+          "summary": "Update a comment",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "comment": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "responses": { "200": { "description": "Comment updated" } }
+        },
+        "delete": {
+          "summary": "Delete a comment",
+          "parameters": [
+            { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+          ],
+          "responses": { "200": { "description": "Comment deleted" } }
+        }
+      }
+    }
+  }
+  
